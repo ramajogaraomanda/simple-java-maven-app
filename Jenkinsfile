@@ -1,4 +1,5 @@
-cat << 'EOF' > Jenkinsfile
+
+
 pipeline {
     agent { label 'slave' }
     stages {
@@ -9,5 +10,5 @@ pipeline {
         }
     }
 }
-EOF
+
 
