@@ -1,10 +1,13 @@
+cat << 'EOF' > Jenkinsfile
 pipeline {
-    agent any
+    agent { label 'slave' }
     stages {
-        stage('Build') { 
+        stage('Build') {
             steps {
-                sh 'mvn -B -DskipTests clean package' 
+                sh 'mvn -B -DskipTests clean package'
             }
         }
     }
 }
+EOF
+
