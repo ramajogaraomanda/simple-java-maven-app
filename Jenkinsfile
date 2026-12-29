@@ -1,27 +1,26 @@
 pipeline {
     agent any
-    options {
-        skipStagesAfterUnstable()
+    tools {
+        maven 'Maven 3.8.7' // Must match the exact Name in your screenshot
     }
     stages {
-        stage('Build') {
+        stage('Build & Test') {
             steps {
-                sh 'mvn -B -DskipTests clean package'
+                sh 'mvn clean test'
             }
         }
-        stage('Test') {
+        stage('SonarQube Analysis') {
             steps {
-                sh 'mvn test'
-            }
-            post {
-                always {
-                    junit 'target/surefire-reports/*.xml'
+                withSonarQubeEnv('MySonarQube') {
+                    sh 'mvn sonar:sonar'
                 }
             }
         }
-        stage('Deliver') { 
+        stage('Quality Gate') {
             steps {
-                sh './jenkins/scripts/deliver.sh' 
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
             }
         }
     }
